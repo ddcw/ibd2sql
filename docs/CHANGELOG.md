@@ -1,5 +1,9 @@
 # CHANGE LOG
 
+## 2026.11.26
+1. 新增`--set hex-string` 选项: 字符串类型以hex格式输出,方便数据导入
+2. 修复BUG: 字符集ucs2和utf32也不需要记录char长度
+
 ## 2026.11.19
 1. 修复BUG: row_format=redundant溢出页后面还有字段时,构建size_list是不需要考虑溢出页部分的
 2. 修复BUG: redundant的null也是可能会占用空间的

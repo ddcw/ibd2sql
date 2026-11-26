@@ -238,18 +238,19 @@ def _argparse():
 	# with-sdi              scan device to obtain additional SDI
 	# with-frm              scan device to obtain additional FRM
 	# deleted               for --scan ibdata1/mysql.ibd with deleted?: only(default), except, with
+	# hex-string		hex some string
 	parser.add_argument(
 		"--set",
 		dest="SET_OPTIONS", 
 		action='append',
-		help="set some options:fields-terminated-by,fields-enclosed-by,lines-terminated-by,schema(filter),table,disable-extra-pages,leafno,rootno,trim_trailing_space(only for char),hex,foreign-keys-after,disable-foreign-keys,host,port,bad-pages,check-table-old,chunk-size,buffer-size,page-size,block-size,offset-start,offset-stop,with-sdi,with-frm,deleted\n example:--set='rootno=4;hex'"
+		help="set some options:fields-terminated-by,fields-enclosed-by,lines-terminated-by,schema(filter),table,disable-extra-pages,leafno,rootno,trim_trailing_space(only for char),hex,foreign-keys-after,disable-foreign-keys,host,port,bad-pages,check-table-old,chunk-size,buffer-size,page-size,block-size,offset-start,offset-stop,with-sdi,with-frm,deleted,hex-string\n example:--set='rootno=4;hex'"
 	)
 
 	#parser.add_argument(dest='FILENAME', help='ibd filename or dirname with ibd file', nargs='?')
 	parser.add_argument(dest='FILENAME', help='ibd filename or dirname with ibd file', nargs='*')
 
 	if parser.parse_args().VERSION:
-		print('ibd2sql v2.5-20261120-pre')
+		print('ibd2sql v2.5-20261126-pre')
 		sys.exit(0)
 
 	if parser.parse_args().HELP or (parser.parse_args().FILENAME == [] and not parser.parse_args().SCAN_DROP_TABLE is not None):
@@ -499,7 +500,7 @@ if __name__ == '__main__':
 		if not parser.SQL and not parser.DDL:
 			parser.DDL = True
 		for x in file_list:
-			table = TABLE(x['sdi'],complete=parser.COMPLETE_INSERT)
+			table = TABLE(x['sdi'],complete=parser.COMPLETE_INSERT,hex_string=True if 'hex-string' in opt else False)
 			if parser.SCHEMA_NAME is not None:
 				table.schema = parser.SCHEMA_NAME
 			if parser.TABLE_NAME is not None:

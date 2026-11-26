@@ -251,6 +251,13 @@ python3 main.py xx.ibd --set rootno=4
 python3 main.py xx.ibd --set hex
 ```
 
+## --set hex-string
+
+输出的字符类型以16进制格式输出(hex是所有类型,包括int; hex-string是只针对字符串类型), 方便数据导入
+
+```txt
+python3 main.py xx.ibd --set hex-string
+```
 
 
 ## --set foreign-keys-after

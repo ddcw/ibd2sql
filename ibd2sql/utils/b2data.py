@@ -364,6 +364,10 @@ def B2GEOMETRY(data,srsid):
 def B2VECTOR(data):
 	return f"0x{data.hex()}"
 
+# HEX
+def B2HEX(data):
+	return "''" if data == b'' else f"0x{data.hex()}"
+
 from .mysql_json import RawNumber
 def _json_dump(obj):
 	if isinstance(obj, RawNumber): # decimal类型原样输出

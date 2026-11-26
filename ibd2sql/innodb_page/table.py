@@ -139,7 +139,7 @@ class TABLE(object):
 		}, ....
 	}
 	"""
-	def __init__(self,sdi,schema=None,name=None,complete=False):
+	def __init__(self,sdi,schema=None,name=None,complete=False,hex_string=False):
 		self._enclosed = '`' # column&index optionally enclosed
 		self._start = '  ' # column&index pre char
 		self._pre = "CREATE TABLE IF NOT EXISTS "
@@ -147,6 +147,7 @@ class TABLE(object):
 		#self.sdi = json.loads(sdi)[0]
 		self.sdi = sdi
 		self.complete = complete
+		self.hex_string = hex_string
 		self.ddl_history_list = []
 		self.schema = schema if schema is not None else self.sdi['dd_object']['schema_ref']
 		self.name = name if name is not None else self.sdi['dd_object']['name']
@@ -408,6 +409,8 @@ class TABLE(object):
 				data['decode'] = B2STR_tis620
 			elif charname == 'ucs2':
 				data['decode'] = B2STR_ucs2
+				data['size'] = data['char_length']
+				data['is_var'] = False
 			elif charname == 'ujis':
 				data['decode'] = B2STR_ujis
 			elif charname == 'utf16':
@@ -416,8 +419,12 @@ class TABLE(object):
 				data['decode'] = B2STR_utf16le
 			elif charname == 'utf32':
 				data['decode'] = B2STR_utf32
+				data['size'] = data['char_length']
+				data['is_var'] = False
 			else: # utf8/utf8mb4
 				data['decode'] = B2STR_utf8
+			if self.hex_string:
+				data['decode'] = B2HEX
 		elif data['type_name'] in ['BIT']: # bit
 			data['size'] = (data['numeric_precision']+7)//8 if 'bytes' not in data else data['bytes']
 			data['decode'] = B2BIT
