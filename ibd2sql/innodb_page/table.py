@@ -749,7 +749,8 @@ class TABLE(object):
 			stats += f" STATS_AUTO_RECALC=0"
 		if 'stats_sample_pages' in options and int(options['stats_sample_pages']) > 0:
 			stats += f" STATS_SAMPLE_PAGES={options['stats_sample_pages']}"
-		ddl = f"ENGINE={dd['dd_object']['engine']}{auto_inc} DEFAULT CHARSET={self.character_set_name} COLLATE={self.collation_name}{' COMMENT '+repr(comment) if comment !='' else ''}{stats}{compression}{row_format}{key_block_size}" # encrypt_type:PASS
+		collate = '' if self.collation_name == COLLATIONS_DICT[str(dd['dd_object']['collation_id'])]['DEFAULT_COLLATE_NAME'] else f" COLLATE={self.collation_name}"
+		ddl = f"ENGINE={dd['dd_object']['engine']}{auto_inc} DEFAULT CHARSET={self.character_set_name}{collate} {' COMMENT '+repr(comment) if comment !='' else ''}{stats}{compression}{row_format}{key_block_size}" # encrypt_type:PASS
 		return ddl
 
 	def get_ddl(self,ddl_history=False,disable_key=False,disable_foreign_key=False):

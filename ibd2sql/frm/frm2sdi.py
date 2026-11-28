@@ -666,7 +666,7 @@ class MYSQLFRM(object):
 			if col['metadata']['field_type'] == 254 and field_type == 16 and col['metadata']['pack_flag']&1 > 0: # 是否是binary
 				column_type_utf8 = 'binary'
 				field_type = 29
-			if col['metadata']['field_type'] == 254 and field_type == 16 and int(COLLATIONS_DICT[str(collation_id)]['MAXLEN']) == 1: # 单字节字符
+			if col['metadata']['field_type'] == 254 and field_type == 16: # and int(COLLATIONS_DICT[str(collation_id)]['MAXLEN']) == 1: # 单字节字符
 				field_type = 29
 			if field_type == 21 and not numeric_scale_null: #decimal
 				column_type_utf8 += f"({numeric_precision},{numeric_scale}){'' if pack_flag&1 else ' unsigned'}"  # issue 98
@@ -678,7 +678,7 @@ class MYSQLFRM(object):
 				column_type_utf8 += f"({char_length//int(COLLATIONS_DICT[str(collation_id)]['MAXLEN'])})"
 			elif field_type in [17]: # bit
 				column_type_utf8 += f"({char_length})"
-			elif field_type in [1,2,3,4,9,10]: # int
+			elif field_type in [1,2,3,4,9,10,5,6]: # 5:float  6:double
 				column_type_utf8 += f"{' unsigned' if pack_flag&1==0 else '' }"
 
 			if pack_flag&1 == 0:

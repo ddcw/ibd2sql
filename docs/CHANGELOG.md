@@ -1,5 +1,11 @@
 # CHANGE LOG
 
+## 2026.11.29
+1. 修复BUG: 5.x表的collate不能是binary; 现在表级非默认collate才展示
+2. 修复BUG: 5.x float和double的unsigned属性判断
+3. 修复BUG: 5.x 单字节字符集判断
+4. 修复BUG: time,timestamp,datetime精度计算
+
 ## 2026.11.28
 1. 修复BUG: 字符集ucs2和utf32也不需要记录char长度(上次忘记区分char和varchar了.....)
 

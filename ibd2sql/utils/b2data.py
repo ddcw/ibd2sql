@@ -101,6 +101,15 @@ def B2DATE(data):
 	day = t&31
 	return repr(__year(year)+'-'+__month(month)+'-'+__day(day))
 
+def _FRAC(data):
+	frac = int.from_bytes(data, 'big')
+	_fb = len(data)
+	if _fb == 1:
+		frac *= 10000
+	elif _fb == 2:
+		frac *= 100
+	return str(frac).zfill(6)
+
 def B2TIME(data,pad): #(data,with fsp)
 	t = B2INT3(data[:3])
 	signed = ''
@@ -124,7 +133,8 @@ def B2TIME(data,pad): #(data,with fsp)
 	minute = (4032&t)>>6
 	second = 63&t
 	if pad > 0:
-		fractional = "." + str(fractional).zfill(pad)[:pad]
+		#fractional = "." + str(fractional).zfill(pad)[:pad]
+		fractional = "." + _FRAC(data[3:])[:pad]
 	return repr(signed + __hour(hour) + ':' + __minute(minute) + ':' + __second(second) 
 		+ fractional)
 
@@ -139,7 +149,8 @@ def B2DATETIME(data,pad):
 	second = t&63
 	fractional = ''
 	if pad > 0:
-		fractional = "." + str(int.from_bytes(data[5:],'big')).zfill(pad)[:pad]
+		#fractional = "." + str(int.from_bytes(data[5:],'big')).zfill(pad)[:pad]
+		fractional = "." + _FRAC(data[5:])[:pad]
 	return repr(__year(year)+'-'+__month(month)+'-'+__day(day)+' '
 		+ __hour(hour) + ':' + __minute(minute) + ':' + __second(second) 
 		+ fractional)
@@ -164,7 +175,8 @@ def B2TIMESTAMP(data,pad):
 	second = t.tm_sec
 	fractional = ''
 	if pad > 0:
-		fractional = "." + str(int.from_bytes(data[4:],'big')).zfill(pad)[:pad]
+		#fractional = "." + str(int.from_bytes(data[4:],'big')).zfill(pad)[:pad]
+		fractional = "." + _FRAC(data[4:])[:pad]
 	return repr(__year(year)+'-'+__month(month)+'-'+__day(day)+' '
 		+ __hour(hour) + ':' + __minute(minute) + ':' + __second(second) 
 		+ fractional)
