@@ -409,8 +409,9 @@ class TABLE(object):
 				data['decode'] = B2STR_tis620
 			elif charname == 'ucs2':
 				data['decode'] = B2STR_ucs2
-				data['size'] = data['char_length']
-				data['is_var'] = False
+				if data['type_name'] == 'STRING': # 只争对CHAR
+					data['size'] = data['char_length']
+					data['is_var'] = False
 			elif charname == 'ujis':
 				data['decode'] = B2STR_ujis
 			elif charname == 'utf16':
@@ -419,8 +420,9 @@ class TABLE(object):
 				data['decode'] = B2STR_utf16le
 			elif charname == 'utf32':
 				data['decode'] = B2STR_utf32
-				data['size'] = data['char_length']
-				data['is_var'] = False
+				if data['type_name'] == 'STRING':
+					data['size'] = data['char_length']
+					data['is_var'] = False
 			else: # utf8/utf8mb4
 				data['decode'] = B2STR_utf8
 			if self.hex_string:

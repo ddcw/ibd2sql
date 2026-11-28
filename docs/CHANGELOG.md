@@ -1,5 +1,8 @@
 # CHANGE LOG
 
+## 2026.11.28
+1. 修复BUG: 字符集ucs2和utf32也不需要记录char长度(上次忘记区分char和varchar了.....)
+
 ## 2026.11.26
 1. 新增`--set hex-string` 选项: 字符串类型以hex格式输出,方便数据导入
 2. 修复BUG: 字符集ucs2和utf32也不需要记录char长度
