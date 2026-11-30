@@ -30,6 +30,9 @@ PARTITION_TYPE = {
 	0:"",
 	1:"HASH",
 	3:"KEY",
+	4:"LINEAR HASH",
+	5:"LINEAR KEY",
+	6:"LINEAR KEY",
 	7:"RANGE",
 	8:"LIST",
 	9:"RANGE COLUMNS",
@@ -666,7 +669,7 @@ class TABLE(object):
 		elif subpartition_type != "": # subpartition
 			ddl = SUB_PARTITION(dd['dd_object'])
 		elif partition_type != "": # partition
-			if partition_type in ['HASH','KEY']:
+			if partition_type in ['HASH','KEY','LINEAR HASH','LINEAR KEY']:
 				ddl = f"/*!50100 PARTITION BY {partition_type} ({dd['dd_object']['partition_expression_utf8']})\nPARTITIONS {len(dd['dd_object']['partitions'])} */"
 			else:
 				opt = "LESS THAN" if partition_type[:5] == "RANGE" else "IN"
@@ -734,7 +737,7 @@ class TABLE(object):
 		comment = dd['dd_object']['comment']
 		options = str2dict(dd['dd_object']['options'])
 		se_private_data = str2dict(dd['dd_object']['se_private_data'])
-		row_format = f" ROW_FORMAT={ROW_FORMAT[dd['dd_object']['row_format']]}" if dd['dd_object']['row_format'] >= 3 else ''
+		row_format = f" ROW_FORMAT={ROW_FORMAT[dd['dd_object']['row_format']]}" #if dd['dd_object']['row_format'] >= 3 else ''
 		# ROW_FORMAT=compressed的时显示指定KEY_BLOCK_SIZE,那么我们也跟着显示
 		key_block_size = f" KEY_BLOCK_SIZE={options['key_block_size']}" if 'key_block_size' in options and int(options['key_block_size']) > 0 else ''
 		compression = f" COMPRESSION={repr(options['compress'])}" if 'compress' in options else '' 

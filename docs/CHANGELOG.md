@@ -1,5 +1,9 @@
 # CHANGE LOG
 
+## 2026.12.01
+1. 支持分区 linear hash/key
+2. 固定显示row_format(以前只有非DYNAMIC才显示)
+
 ## 2026.11.29
 1. 修复BUG: 5.x表的collate不能是binary; 现在表级非默认collate才展示
 2. 修复BUG: 5.x float和double的unsigned属性判断
