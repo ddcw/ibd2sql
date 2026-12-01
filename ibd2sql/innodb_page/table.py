@@ -666,7 +666,8 @@ class TABLE(object):
 		partition_type = PARTITION_TYPE[dd['dd_object']['partition_type']]
 		if self.mysql_version_id <= 50744: # frm
 			ddl = self.sdi['dd_object']['subpartition_expression']
-		elif subpartition_type != "": # subpartition
+		# no subpartition in sdi when version < 8.0.19
+		elif subpartition_type != "" and dd['dd_object']['partitions'] and 'subpartitions' in dd['dd_object']['partitions'][0]: # subpartition
 			ddl = SUB_PARTITION(dd['dd_object'])
 		elif partition_type != "": # partition
 			if partition_type in ['HASH','KEY','LINEAR HASH','LINEAR KEY']:

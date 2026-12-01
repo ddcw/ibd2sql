@@ -3,6 +3,7 @@
 ## 2026.12.01
 1. 支持分区 linear hash/key
 2. 固定显示row_format(以前只有非DYNAMIC才显示)
+3. 8.0.19之前的sdi里面是没有子分区信息的
 
 ## 2026.11.29
 1. 修复BUG: 5.x表的collate不能是binary; 现在表级非默认collate才展示
