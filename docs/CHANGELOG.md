@@ -1,5 +1,10 @@
 # CHANGE LOG
 
+## 2026.12.02
+1. 修复BUG: 5.x索引太多无法解析的问题(基本上接近上限了)
+2. 修复BUG: inode中fseg计算方式问题(在4k/8k时触发)
+
+
 ## 2026.12.01
 1. 支持分区 linear hash/key
 2. 固定显示row_format(以前只有非DYNAMIC才显示)

@@ -190,9 +190,9 @@ class MYSQLFRM(object):
 		self.data.seek(self.FRM_HEADER['io_size'],0)
 		keys = self.read_int(1)
 		if keys & 0x80:
-			keys = (keys&0x7f) | (self.read_int(1)<<8)
+			keys = (keys&0x7f) | (self.read_int(1)<<7)
 			key_parts = self.read_int(2)
-			_ = self.read_int(6)
+			_ = self.read_int(2) # 索引"较多"会触发这个 1 + 1 + 2 + 2 = 6
 		else:
 			key_parts = self.read_int(1)
 			_ = self.read_int(4)
