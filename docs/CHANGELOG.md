@@ -1,5 +1,8 @@
 # CHANGE LOG
 
+## 2026.12.03
+1. 修复BUG: innodb_page_size为32k/64k时,general tablespace中"表数量"特别多解析丢表问题
+
 ## 2026.12.02
 1. 修复BUG: 5.x索引太多无法解析的问题(基本上接近上限了)
 2. 修复BUG: inode中fseg计算方式问题(在4k/8k时触发)

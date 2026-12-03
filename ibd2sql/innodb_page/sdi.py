@@ -46,7 +46,7 @@ class SDI(object):
 				if self.row_format != 'COMPRESSED':
 					data.offset = self.offset
 					self.offset += struct.unpack('>h',data.data[data.offset-2:data.offset])[0]
-				if data.offset > 16384 or (data.offset == 112 and self.row_format != 'COMPRESSED'):
+				if data.offset > self.pg.PAGE_SIZE or (data.offset == 112 and self.row_format != 'COMPRESSED'):
 					break
 				is_overflow = True if data.data[data.offset-self.rec_header_size-2:data.offset-self.rec_header_size] == b'\x14\xc0' else False
 				if self.row_format == 'COMPRESSED':
