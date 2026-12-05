@@ -318,6 +318,11 @@ class IBD2SQL(object):
 	def _read_page_share_add1(self,): # force & parallel
 		pass
 
+def GET_CHILD_PAGE_FROM_COMPRESSED(data):
+	n_dense = (struct.unpack('>H',data[42:44])[0] & 32767) - 2
+	dir_off = len(data) - n_dense*2
+	return struct.unpack('>L', data[dir_off-4:dir_off])[0]
+
 def FIND_LEAF_PAGE_FROM_ROOT(pg,pageid,table,page_type='PK_NON_LEAF',idxid=0):
 	idx = INDEX()
 	idx.init_index(table=table,idxid=idxid,pg=pg,page_type=page_type)
@@ -325,8 +330,11 @@ def FIND_LEAF_PAGE_FROM_ROOT(pg,pageid,table,page_type='PK_NON_LEAF',idxid=0):
 		data = pg.read(pageid)
 		if data[64:66] == b'\x00\x00':
 			break
-		idx.init_data(data)
-		pageid = idx.get_all_rows()[0]['pageid']
+		if table.row_format == "COMPRESSED":
+			pageid = GET_CHILD_PAGE_FROM_COMPRESSED(data)
+		else:
+			idx.init_data(data)
+			pageid = idx.get_all_rows()[0]['pageid']
 	return pageid
 
 def ROTAED_FILE(f,log,action='w'):
@@ -370,7 +378,7 @@ def IBD2SQL_SINGLE(table,file_base,opt,filename_pre,log,parser,FRAGMENT_FILENAME
 	PAGE_INDEX_ID = b'\x00'*8
 	pg = PAGE_READER(page_size=file_base['pagesize'],filename=file_base['filename'],encryption=file_base['encryption'],key=file_base['key'],iv=file_base['iv'])
 	# inode
-	inode = INODE(pg) if 'rootno' not in opt else None
+	inode = INODE(pg,logical_size=file_base['fsp_flags']['logical_size']) if 'rootno' not in opt else None
 	if 'rootno' in opt:
 		rootno = int(opt['rootno'])
 	elif file_base['fsp_flags']['SHARED']:

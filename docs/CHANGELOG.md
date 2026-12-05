@@ -1,5 +1,10 @@
 # CHANGE LOG
 
+## 2026.12.05
+1. row_format=compressed的非叶子节点解析
+2. inode中fseg(compressed)
+3. --count(compressed)
+
 ## 2026.12.03
 1. 修复BUG: innodb_page_size为32k/64k时,general tablespace中"表数量"特别多解析丢表问题
 

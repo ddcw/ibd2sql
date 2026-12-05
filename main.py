@@ -250,7 +250,7 @@ def _argparse():
 	parser.add_argument(dest='FILENAME', help='ibd filename or dirname with ibd file', nargs='*')
 
 	if parser.parse_args().VERSION:
-		print('ibd2sql v2.5-20261126-pre')
+		print('ibd2sql v2.5-20261205-pre')
 		sys.exit(0)
 
 	if parser.parse_args().HELP or (parser.parse_args().FILENAME == [] and not parser.parse_args().SCAN_DROP_TABLE is not None):
@@ -465,7 +465,7 @@ if __name__ == '__main__':
 			count_1 = 0
 			count_2 = 0 # with deleted
 			pg = PAGE_READER(page_size=file_base['pagesize'],filename=file_base['filename'],encryption=file_base['encryption'],key=file_base['key'],iv=file_base['iv'])
-			inode = INODE(pg)
+			inode = INODE(pg,logical_size=file_base['fsp_flags']['logical_size'])
 			if 'rootno' in opt:
 				rootno = opt['rootno']
 			elif file_base['fsp_flags']['SHARED']:

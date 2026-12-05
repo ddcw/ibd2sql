@@ -16,10 +16,11 @@ class INODE(object):
 	RETURN:
 		INODE LIST
 	"""
-	def __init__(self,pg,inodeno=2):
+	def __init__(self,pg,inodeno=2,logical_size=None):
 		self.pg = pg
 		self.inodeno = inodeno
-		self.slots = GET_FSP_EXTENT_SIZE(self.pg.PAGE_SIZE)//2
+		self.logical_size = logical_size if logical_size is not None else self.pg.PAGE_SIZE
+		self.slots = GET_FSP_EXTENT_SIZE(self.logical_size)//2
 		self.fseg_size = 64 + self.slots * 4
 		self.seg = []
 		self.init()
@@ -43,7 +44,7 @@ class INODE(object):
 			INODE_NEXT = struct.unpack('>LH',data[44:50])
 			nextpageno = INODE_NEXT[0]
 			offset = 50
-			for _ in range(self.pg.PAGE_SIZE//self.fseg_size//2):
+			for _ in range(self.logical_size//self.fseg_size//2):
 				seg1 = self._segment(data[offset:offset+self.fseg_size]) # root node
 				offset += self.fseg_size
 				seg2 = self._segment(data[offset:offset+self.fseg_size]) # first leaf node
