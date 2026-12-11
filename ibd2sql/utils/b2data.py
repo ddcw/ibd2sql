@@ -20,6 +20,17 @@ _F_B_U_INT4 = struct.Struct('>L')
 # Format Double
 _F_D = struct.Struct('d')
 
+# 一些没有转义的字面量需要处理,主要来自:table/column/index comment,enum/set metadata,default
+# append_unescaped
+# \ -> \\  0 -> \0  \n -> \\n  \r -> \\r  ' -> ''
+def QUOTE(s):
+	return s.replace('\\','\\\\').replace('\0','\\0').replace('\n','\\n').replace('\r','\\r').replace("'","''")
+
+def QUOTE2(s):
+	if not isinstance(s, str): # 5.x里面float没有转str...
+		return repr(s)
+	return "'" + QUOTE(s) + "'"
+
 def map_decimal(n):
 	# [[bytes, length], [],... ]
 	return [ [4,9] for _ in range(n//9) ] + ([[ ((n%9)+1)//2 if n%9 < 7 else 4,n%9 ]] if n%9 > 0 else [])
@@ -353,7 +364,8 @@ def B2DECIMAL(data,p1,p2):
 def B2ENUM(data,elements):
 	#if data == b'\x00' or data == b'\x00\x00': # when 'enum not null' and sql_mode='', insert into tbl values('')
 	#	return repr('')
-	return repr(elements[int.from_bytes(data,'big',signed=False)])
+	#return repr(elements[int.from_bytes(data,'big',signed=False)])
+	return "'" + elements[int.from_bytes(data,'big',signed=False)] + "'"
 
 # SET
 def B2SET(data,elements):
@@ -364,7 +376,8 @@ def B2SET(data,elements):
 		if 1<<n & data:
 			rdata += elements[x] + ","
 		n += 1
-	return repr(rdata[:-1])
+	#return repr(rdata[:-1])
+	return "'" + rdata[:-1] + "'"
 
 # GEOMETRY
 def B2GEOMETRY(data,srsid):

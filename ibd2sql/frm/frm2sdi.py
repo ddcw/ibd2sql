@@ -237,7 +237,8 @@ class MYSQLFRM(object):
 		for i in range(keys):
 			if not(INDEX[i]['flags'] & 4096): # HA_USES_COMMENT = (1 << 12) 没得默认值的就不用考虑了...
 				continue
-			INDEX[i]['comment'] = self.read(self.read_int(2)).decode().encode('cp1252').decode() if self.FRM_HEADER['mysql_version_id'] < 50700 else self.read(self.read_int(2)).decode()
+			#INDEX[i]['comment'] = self.read(self.read_int(2)).decode().encode('cp1252').decode() if self.FRM_HEADER['mysql_version_id'] < 50700 else self.read(self.read_int(2)).decode()
+			INDEX[i]['comment'] = self.read(self.read_int(2)).decode()
 
 		self.KEYS = {
 			'keys':keys,
@@ -273,7 +274,8 @@ class MYSQLFRM(object):
 		self.data.seek(self.record_offset+46,0)
 		comment_size = self.read_int(1)
 		if comment_size < 255:
-			self.COMMENT = self.read(comment_size).decode().encode('cp1252').decode() if self.FRM_HEADER['mysql_version_id'] < 50700 else self.read(comment_size).decode()
+			#self.COMMENT = self.read(comment_size).decode().encode('cp1252').decode() if self.FRM_HEADER['mysql_version_id'] < 50700 else self.read(comment_size).decode()
+			self.COMMENT = self.read(comment_size).decode()
 			self.extra_after_comment = None
 		else:
 			#self.data.seek(self.FRM_HEADER['io_size']+self.FRM_HEADER['tmp_key_length']+self.FRM_HEADER['rec_length']+16,0)
@@ -416,7 +418,8 @@ class MYSQLFRM(object):
 	#			self.COLUMNS['field'][i]['elements'] = element
 		# 先读取enum/set的元数,再读取默认值: issue:93
 		for i in range(self.COLUMNS['fields']):
-			self.COLUMNS['field'][i]['comment'] = self.read(self.COLUMNS['field'][i]['metadata']['comment_length']).decode().encode('cp1252').decode() if self.FRM_HEADER['mysql_version_id'] < 50700 else self.read(self.COLUMNS['field'][i]['metadata']['comment_length']).decode()
+			#self.COLUMNS['field'][i]['comment'] = self.read(self.COLUMNS['field'][i]['metadata']['comment_length']).decode().encode('cp1252').decode() if self.FRM_HEADER['mysql_version_id'] < 50700 else self.read(self.COLUMNS['field'][i]['metadata']['comment_length']).decode()
+			self.COLUMNS['field'][i]['comment'] = self.read(self.COLUMNS['field'][i]['metadata']['comment_length']).decode()
 						
 		# 将默认值拆分给每个字段 (字段是否有默认值)
 		# HA_OPTION_PACK_RECORD = 1
@@ -671,7 +674,7 @@ class MYSQLFRM(object):
 			if field_type == 21 and not numeric_scale_null: #decimal
 				column_type_utf8 += f"({numeric_precision},{numeric_scale}){'' if pack_flag&1 else ' unsigned'}"  # issue 98
 			elif field_type in [22,23]:
-				column_type_utf8 += f"({','.join([ repr(item) for item in col['elements'] ])})"
+				column_type_utf8 += f"({','.join([ QUOTE2(item) for item in col['elements'] ])})"
 			elif field_type in [18,19,20] and datetime_precision_null != 1:
 				column_type_utf8 += f"({datetime_precision})"
 			elif field_type in [16,29]: # varchar之类的

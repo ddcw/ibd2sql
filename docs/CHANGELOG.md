@@ -1,5 +1,11 @@
 # CHANGE LOG
 
+## 2026.12.11
+1. 元数据字符串字面量未转义字符转义处理. 
+2. 现在不再考虑character_set_client变量低版本的默认值(issue 94). 若需手动解析,可参考如下(以latin1为例):
+	a. 使用编程语言: data.encode('cp1252').decode() 
+	b. 设置客户端变量: set character_set_results=latin1;
+
 ## 2026.12.05
 1. row_format=compressed的非叶子节点解析
 2. inode中fseg(compressed)

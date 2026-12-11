@@ -54,7 +54,7 @@ def str2dict(data):
 def element_b64_format(data):
 	dd = {}
 	for x in data:
-		dd[x['index']] = base64.b64decode(x['name']).decode()
+		dd[x['index']] = QUOTE(base64.b64decode(x['name']).decode())
 	if 0 not in dd: # always true (set set/enum default)
 		dd[0] = ''
 	return dd
@@ -226,7 +226,7 @@ class TABLE(object):
 		if data['column_type_utf8'] == '':
 			data['column_type_utf8'] = column_type_utf8(data)
 
-		data['default'] = 'null' if data['default_value_utf8_null'] else repr(data['default_value_utf8'])
+		data['default'] = 'null' if data['default_value_utf8_null'] else QUOTE2(data['default_value_utf8'])
 
 		# 二进制默认值显示0x的修复 (其实后面根本没有使用这个data['default'], 
 		# 所以我们实际上是修复的default_value_utf8), --print是展示的sdi原始信息,所以不影响
@@ -522,7 +522,7 @@ class TABLE(object):
 					elif col['type'] == 17 or col['type_name'] == 'BIT' or col['collation_id'] == 63: # 特色默认值显示原值
 						ddl += f"DEFAULT {col['default_value_utf8']} "
 					else: # 默认值加上引号
-						ddl += f"DEFAULT {repr(col['default_value_utf8'])} "
+						ddl += f"DEFAULT {QUOTE2(col['default_value_utf8'])} "
 				elif col['is_nullable']: # 无默认值,则使用default null
 					ddl += "DEFAULT NULL "
 				
@@ -562,7 +562,7 @@ class TABLE(object):
 				ddl += "/*!80023 INVISIBLE */ "
 			# comment
 			if col['comment'] != '':
-				ddl += f"COMMENT {repr(col['comment'])} "
+				ddl += f"COMMENT {QUOTE2(col['comment'])} "
 			if colname in ['DB_ROW_ID','DB_TRX_ID','DB_ROLL_PTR']:
 				continue
 			# SKIP: COLUMN_FORMAT, ENGINE_ATTRIBUTE, SECONDARY_ENGINE_ATTRIBUTE,STORAGE
@@ -650,7 +650,7 @@ class TABLE(object):
 					if _tbl_kbs != idxoptions['block_size']:
 						ddl += f"KEY_BLOCK_SIZE={idxoptions['block_size']} "
 			if idx['comment'] != "":
-				ddl += f"COMMENT {repr(idx['comment'])} "
+				ddl += f"COMMENT {QUOTE2(idx['comment'])} "
 			if not idx['is_visible']:
 				ddl += f"/*!80000 INVISIBLE */ "
 			ddl = ddl[:-1]
@@ -754,7 +754,7 @@ class TABLE(object):
 		if 'stats_sample_pages' in options and int(options['stats_sample_pages']) > 0:
 			stats += f" STATS_SAMPLE_PAGES={options['stats_sample_pages']}"
 		collate = '' if self.collation_name == COLLATIONS_DICT[str(dd['dd_object']['collation_id'])]['DEFAULT_COLLATE_NAME'] else f" COLLATE={self.collation_name}"
-		ddl = f"ENGINE={dd['dd_object']['engine']}{auto_inc} DEFAULT CHARSET={self.character_set_name}{collate} {' COMMENT '+repr(comment) if comment !='' else ''}{stats}{compression}{row_format}{key_block_size}" # encrypt_type:PASS
+		ddl = f"ENGINE={dd['dd_object']['engine']}{auto_inc} DEFAULT CHARSET={self.character_set_name}{collate} {' COMMENT '+QUOTE2(comment) if comment !='' else ''}{stats}{compression}{row_format}{key_block_size}" # encrypt_type:PASS
 		return ddl
 
 	def get_ddl(self,ddl_history=False,disable_key=False,disable_foreign_key=False):
