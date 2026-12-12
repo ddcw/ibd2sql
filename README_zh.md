@@ -37,9 +37,7 @@ python3 main.py your_file.ibd --sql --ddl
 
 | 版本 | 更新时间 | 简述                                    |
 | ---- | -------- | --------------------------------------- |
-| 2.x  | 2025.8   | 支持范围更广, 并且性能更高, 还支持并发! |
-| 1.x  | 2024.1   | 支持所有数据类型,也支持5.7环境          |
-| 0.x  | 2023.4   | 只支持8.0的部分情况                     |
+| 2.5  | 2026.12.12   | 修复大量Bug&完善测试 |
 
 完整的历史更新记录: [docs/CHANGELOG.md](https://github.com/ddcw/ibd2sql/blob/ibd2sql-v2.x/docs/CHANGELOG.md)
 
@@ -49,7 +47,7 @@ python3 main.py your_file.ibd --sql --ddl
 
 要求: Python >= 3.6
 
-支持: MySQL 5.x, MySQL 8.x, MySQL 9.x
+支持: MySQL 5.x, MySQL 8.x, MySQL 9.x, MySQL 26.x
 
 
 

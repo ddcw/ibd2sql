@@ -1,5 +1,12 @@
 # CHANGE LOG
 
+## 2026.12.12 tag ibd2sql-v2.5
+1. 修复大量BUG
+2. 完善测试模块并进行大量测试
+3. 新增 `--set hex-string` 使字符类型以16进制展示
+4. 不再考虑character_set_client变量低版本的默认值
+5. 优化加密表解析速度
+
 ## 2026.12.11
 1. 元数据字符串字面量未转义字符转义处理. 
 2. 现在不再考虑character_set_client变量低版本的默认值(issue 94). 若需手动解析,可参考如下(以latin1为例):
@@ -189,3 +196,4 @@ try it !
 | v2.2    | 2026.01.08 | fix some bugs & support parser ibdata1  & add scan disk to recover dropped/truncated table          |
 | v2.3    | 2026.05.26 | fix some bugs & support recover dropped/truncated table for win         |
 | v2.4    | 2026.09.21 | fix some bugs & improve doc         |
+| v2.5    | 2026.12.12 | fix some bugs & improve testing         |

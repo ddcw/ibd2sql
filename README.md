@@ -40,9 +40,7 @@ Recovery truncated data: [docs/example_recovery_truncate_table.md](https://githu
 
 | VERSION | UPDATE | NOTE                                                       |
 | ------- | ------ | ---------------------------------------------------------- |
-| 2.x     | 2025.8 | Support for more situations and improvement in performance |
-| 1.x     | 2024.1 | Supports complete data types and 5.7                       |
-| 0.x     | 2023.4 | Only supports partial cases of 8.0                         |
+| 2.5     | 2026.12.12 | fix some bugs & improve testing |
 
 detail: [docs/CHANGELOG.md](https://github.com/ddcw/ibd2sql/blob/ibd2sql-v2.x/docs/CHANGELOG.md)
 
@@ -52,7 +50,7 @@ detail: [docs/CHANGELOG.md](https://github.com/ddcw/ibd2sql/blob/ibd2sql-v2.x/do
 
 require: Python >= 3.6
 
-support: MySQL 5.x, MySQL 8.x, MySQL 9.x
+support: MySQL 5.x, MySQL 8.x, MySQL 9.x, MySQL 26.x
 
 **Data backup is very important**
 
